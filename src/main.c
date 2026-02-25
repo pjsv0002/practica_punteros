@@ -1,24 +1,64 @@
 #include <stdio.h>
+#include "stats.h" // Incluimos nuestra nueva libreria del Ejercicio 3
 
-// La función recibe punteros (direcciones de memoria) usando el asterisco (*)
+// Funcion del Ejercicio 2
 void swap(int *a, int *b) {
-    int temp = *a; // Guardamos el valor que hay en 'a' en una variable temporal
-    *a = *b;       // Copiamos el valor de 'b' en 'a'
-    *b = temp;     // Ponemos el valor que habíamos guardado en 'b'
+    int temp = *a;
+    *a = *b;
+    *b = temp;
 }
 
 int main(void) {
-    // Declaramos dos variables normales
-    int x = 10;
-    int y = 20;
+    // ==========================================
+    // EJERCICIO 1: Punteros basicos
+    // ==========================================
+    printf("--- EJERCICIO 1 ---\n");
+    int x = 5;
+    int *p = &x;
 
-    printf("--- EJERCICIO 2: SWAP ---\n");
-    printf("Antes: x = %d, y = %d\n", x, y);
+    printf("x = %d\n", x);
+    printf("&x = %p\n", (void*)&x);
+    printf("p = %p\n", (void*)p);
+    printf("*p = %d\n", *p);
 
-    // Llamamos a la función pasándole las direcciones de x e y usando el ampersand (&)
-    swap(&x, &y);
+    *p = 99;
+    printf("Nuevo valor de x modificado = %d\n\n", x);
 
-    printf("Despues: x = %d, y = %d\n", x, y);
+    // ==========================================
+    // EJERCICIO 2: Swap
+    // ==========================================
+    printf("--- EJERCICIO 2 ---\n");
+    int num1 = 10, num2 = 20;
+    printf("Antes del swap: num1=%d num2=%d\n", num1, num2);
+    swap(&num1, &num2);
+    printf("Despues del swap: num1=%d num2=%d\n\n", num1, num2);
+
+    // ==========================================
+    // EJERCICIO 3: Modulo de vectores
+    // ==========================================
+    printf("--- EJERCICIO 3 ---\n");
+
+    // Prueba con vector de enteros
+    int a[] = {3, -1, 8, 8, 2};
+    size_t n = sizeof(a)/sizeof(a[0]); // Calculamos el tamaño del vector
+
+    printf("Vector de enteros: 3, -1, 8, 8, 2\n");
+    printf("Maximo = %d\n", max_int(a, n));
+    printf("Minimo = %d\n", min_int(a, n));
+    printf("Media = %.2f\n\n", media_int(a, n));
+
+    // Prueba con vector de doubles
+    double b[] = {1.0, 2.0, 3.0, 4.0};
+    size_t m = sizeof(b)/sizeof(b[0]);
+
+    printf("Vector de doubles antes de normalizar: 1.0, 2.0, 3.0, 4.0\n");
+    normaliza(b, m);
+
+    printf("Vector normalizado: ");
+    for (size_t i = 0; i < m; ++i) {
+        printf("%.3f ", b[i]);
+    }
+    printf("\n");
 
     return 0;
 }

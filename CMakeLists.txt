@@ -9,5 +9,6 @@ target_include_directories(stats PUBLIC include)
 
 add_executable(practica src/main.c
         src/main.c
-        src/stats.c)
+        src/stats.c
+        include/stats.h)
 target_link_libraries(practica PRIVATE stats m)
